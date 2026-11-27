@@ -1,0 +1,179 @@
+
+/* GENERAL DESIGN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #eee5ff, #d8c6ff);
+    color: #30234b;
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #402078, #8052c7);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    box-shadow: 0 5px 20px rgba(64, 32, 120, 0.2);
+}
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 15px;
+    color: #e9dcff;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(75, 43, 120, 0.12);
+}
+
+h2 {
+    color: #6035a0;
+    font-size: 24px;
+    margin: 25px 0 20px;
+}
+
+/* MUSIC TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+th {
+    background: #7045b5;
+    color: white;
+    padding: 18px;
+    font-size: 15px;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #eee5ff;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background: #f7f2ff;
+}
+
+tr:hover {
+    background: #eadfff;
+    transition: 0.3s;
+}
+
+/* PLAY BUTTON */
+button {
+    background: linear-gradient(135deg, #8052c7, #57339b);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #402078;
+    transform: scale(1.07);
+    box-shadow: 0 5px 12px rgba(80, 50, 140, 0.3);
+}
+
+/* MUSIC PLAYER */
+.music-player {
+    background: linear-gradient(135deg, #eee4ff, #d9c5ff);
+    text-align: center;
+    padding: 40px 25px;
+    margin-top: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(80, 50, 140, 0.1);
+}
+
+.music-player h2 {
+    color: #57339b;
+    margin-bottom: 20px;
+}
+
+.music-player h3 {
+    color: #402078;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.music-player p {
+    color: #7657a5;
+    margin-bottom: 15px;
+}
+
+/* AUDIO CONTROLS */
+audio {
+    width: 100%;
+    max-width: 550px;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #402078;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    th, td {
+        padding: 9px 5px;
+        font-size: 12px;
+    }
+
+    button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .music-player {
+        padding: 25px 12px;
+    }
+
+    .music-player h3 {
+        font-size: 19px;
+    }
+}

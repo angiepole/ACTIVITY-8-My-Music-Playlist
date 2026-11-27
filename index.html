@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 8 - Music Playlist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>My Music Playlist</h1>
+    <p>Activity #8 - Table and Media Player</p>
+</header>
+
+<section class="container">
+
+    <h2>Choose Your Favorite Music</h2>
+
+    <!-- MUSIC TABLE -->
+    <table>
+        <tr>
+            <th>No.</th>
+            <th>Music Title</th>
+            <th>Artist</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Ako ang bagyo</td>
+            <td>Shean</td>
+            <td><button onclick="playMusic('music1.mp3', 'Ako ang bagyo', 'by Shean')">Play</button></td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Lifetime</td>
+            <td>Ben&Ben</td>
+            <td><button onclick="playMusic('music2.mp3', 'Lifetime', 'by Ben&Ben')">Play</button></td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Leonora</td>
+            <td>Sugarcane</td>
+            <td><button onclick="playMusic('music3.mp3', 'Leonora', 'by Sugarcane')">Play</button></td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>Mahal ang magmahal</td>
+            <td>Esremborak</td>
+            <td><button onclick="playMusic('music4.mp3', 'Mahal ang magmahal', 'by Esremborak')">Play</button></td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>Na para bang</td>
+            <td>Mariah Deborah</td>
+            <td><button onclick="playMusic('music5.mp3', 'Na para bang', 'by Mariah Deborah')">Play</button></td>
+        </tr>
+    </table>
+
+    <!-- MUSIC PLAYER -->
+    <div class="music-player">
+
+        <h2>Music Player</h2>
+
+        <h3 id="songTitle">No Music Selected</h3>
+        <p id="artistName">Choose a song from the table.</p>
+
+        <audio id="audioPlayer" controls>
+            Your browser does not support audio.
+        </audio>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>Created by: Angelyn Tabuada</p>
+    <p>Activity #8</p>
+</footer>
+
+<script>
+
+function playMusic(file, title, artist) {
+
+    let player = document.getElementById("audioPlayer");
+
+    player.src = file;
+
+    document.getElementById("songTitle").textContent = title;
+    document.getElementById("artistName").textContent = artist;
+
+    player.load();
+
+    player.play().catch(function(error) {
+        alert("Unable to play music. Please check your MP3 file.");
+    });
+
+}
+
+</script>
+
+</body>
+</html>
