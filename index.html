@@ -4,107 +4,292 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Activity 8 - Music Playlist</title>
+
+    <title>Music Playlist</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
-<header>
-    <h1>My Music Playlist</h1>
-    <p>Activity #8 - Table and Media Player</p>
-</header>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fa-solid fa-headphones"></i>
+                <span>Music Playlist</span>
+            </div>
 
-<section class="container">
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#playlist">My Playlist</a>
+                <a href="#player">Music Player</a>
+            </nav>
 
-    <h2>Choose Your Favorite Music</h2>
+            <a href="#playlist" class="header-btn">
+                Listen Now <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
 
-    <!-- MUSIC TABLE -->
-    <table>
-        <tr>
-            <th>No.</th>
-            <th>Music Title</th>
-            <th>Artist</th>
-            <th>Action</th>
-        </tr>
+        <div class="hero" id="home">
+            <div class="hero-text">
+                <span class="small-title">WELCOME TO MY MUSIC WORLD</span>
 
-        <tr>
-            <td>1</td>
-            <td>Ako ang bagyo</td>
-            <td>Shean</td>
-            <td><button onclick="playMusic('music1.mp3', 'Ako ang bagyo', 'by Shean')">Play</button></td>
-        </tr>
+                <h1>Feel the Music,<br>
+                    <span>Feel the Moment.</span>
+                </h1>
 
-        <tr>
-            <td>2</td>
-            <td>Lifetime</td>
-            <td>Ben&Ben</td>
-            <td><button onclick="playMusic('music2.mp3', 'Lifetime', 'by Ben&Ben')">Play</button></td>
-        </tr>
+                <p>
+                    Music is the language of the heart.
+                    Enjoy my favorite songs in one place.
+                </p>
 
-        <tr>
-            <td>3</td>
-            <td>Leonora</td>
-            <td>Sugarcane</td>
-            <td><button onclick="playMusic('music3.mp3', 'Leonora', 'by Sugarcane')">Play</button></td>
-        </tr>
+                <a href="#playlist" class="hero-btn">
+                    <i class="fa-solid fa-play"></i>
+                    Explore Playlist
+                </a>
+            </div>
 
-        <tr>
-            <td>4</td>
-            <td>Mahal ang magmahal</td>
-            <td>Esremborak</td>
-            <td><button onclick="playMusic('music4.mp3', 'Mahal ang magmahal', 'by Esremborak')">Play</button></td>
-        </tr>
+            <div class="hero-icon">
+                <i class="fa-solid fa-compact-disc"></i>
+                <div class="music-note note-one">♪</div>
+                <div class="music-note note-two">♫</div>
+            </div>
+        </div>
+    </header>
 
-        <tr>
-            <td>5</td>
-            <td>Na para bang</td>
-            <td>Mariah Deborah</td>
-            <td><button onclick="playMusic('music5.mp3', 'Na para bang', 'by Mariah Deborah')">Play</button></td>
-        </tr>
-    </table>
 
-    <!-- MUSIC PLAYER -->
-    <div class="music-player">
+    <!-- MAIN CONTAINER -->
+    <main class="container">
 
-        <h2>Music Player</h2>
+        <!-- PLAYLIST -->
+        <section id="playlist">
 
-        <h3 id="songTitle">No Music Selected</h3>
-        <p id="artistName">Choose a song from the table.</p>
+            <div class="section-title">
+                <div>
+                    <span class="small-title">YOUR FAVORITE TRACKS</span>
+                    <h2>My Music Playlist</h2>
+                </div>
 
-        <audio id="audioPlayer" controls>
-            Your browser does not support audio.
-        </audio>
+                <span class="song-count">
+                    <i class="fa-solid fa-music"></i> 10 Songs
+                </span>
+            </div>
 
-    </div>
+            <!-- SEARCH -->
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
 
-</section>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search music or artist..."
+                >
+            </div>
 
-<footer>
-    <p>Created by: Angelyn Tabuada</p>
-    <p>Activity #8</p>
-</footer>
+            <!-- MUSIC TABLE -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Music Title</th>
+                            <th>Artist</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-<script>
+                    <tbody id="songList">
+
+                        <tr>
+                            <td>01</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Ako ang bagyo</td>
+                            <td>Shean</td>
+                            <td><button onclick="playMusic('music1.mp3','Ako ang bagyo','Shean')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>02</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Lifetime</td>
+                            <td>Ben&Ben</td>
+                            <td><button onclick="playMusic('music2.mp3','Lifetime','Ben&Ben')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>03</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Leonora</td>
+                            <td>Sugarcane</td>
+                            <td><button onclick="playMusic('music3.mp3','Leonora','Sugarcane')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>04</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Mahal ang magmahal</td>
+                            <td>Esremborak</td>
+                            <td><button onclick="playMusic('music4.mp3','Mahal ang magmahal','Esremborak')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>05</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Na para bang</td>
+                            <td>Mariah Deborah</td>
+                            <td><button onclick="playMusic('music5.mp3','Na para bang','Mariah Deborah')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>06</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Corazon Sin Cara</td>
+                            <td>Prince Royce</td>
+                            <td><button onclick="playMusic('music6.mp3','Corazon Sin Cara','Prince Royce')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>07</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Buenos Dias</td>
+                            <td>Uncle Dags</td>
+                            <td><button onclick="playMusic('music7.mp3','Buenos Dias','Uncle Dags')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>08</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Kiss It Better</td>
+                            <td>Rihanna</td>
+                            <td><button onclick="playMusic('music8.mp3','Kiss It Better','Rihanna')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>09</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Young Dumb and Broke</td>
+                            <td>Khalid</td>
+                            <td><button onclick="playMusic('music9.mp3','Young Dumb and Broke','Khalid')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>10</td>
+                            <td><i class="fa-solid fa-music song-icon"></i> Jealous</td>
+                            <td>Nick Jonas</td>
+                            <td><button onclick="playMusic('music10.mp3','Jealous','Nick Jonas')"><i class="fa-solid fa-play"></i> Play</button></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- MUSIC PLAYER -->
+        <section class="music-player" id="player">
+
+            <div class="player-heading">
+                <span class="small-title">NOW PLAYING</span>
+                <h2>Your Music Player</h2>
+            </div>
+
+            <div class="album-cover">
+                <i class="fa-solid fa-compact-disc"></i>
+            </div>
+
+            <h3 id="songTitle">No Music Selected</h3>
+
+            <p id="artistName">Choose your favorite song</p>
+
+            <audio id="audioPlayer" controls>
+                Your browser does not support audio.
+            </audio>
+
+            <p class="player-footer">
+                <i class="fa-solid fa-heart"></i>
+                Music makes everything better.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fa-solid fa-headphones"></i>
+                Playlist
+        </div>
+
+        <p>Created by: Angelyn Tabuada</p>
+        <p>Table and Media Player</p>
+
+        <div class="social-icons">
+            <i class="fa-solid fa-music"></i>
+            <i class="fa-solid fa-heart"></i>
+            <i class="fa-solid fa-headphones"></i>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+       
+let currentSong = 0;
+
+const playlist = [
+    { file: "music1.mp3", title: "Ako ang bagyo", artist: "Shean" },
+    { file: "music2.mp3", title: "Lifetime", artist: "Ben&Ben" },
+    { file: "music3.mp3", title: "Leonora", artist: "Sugarcane" },
+    { file: "music4.mp3", title: "Mahal ang magmahal", artist: "Esremborak" },
+    { file: "music5.mp3", title: "Na para bang", artist: "Mariah Deborah" },
+    { file: "music6.mp3", title: "Corazon Sin Cara", artist: "Prince Royce" },
+    { file: "music7.mp3", title: "Buenos Dias", artist: "Uncle Dags" },
+    { file: "music8.mp3", title: "Kiss It Better", artist: "Rihanna" },
+    { file: "music9.mp3", title: "Young Dumb and Broke", artist: "Khalid" },
+    { file: "music10.mp3", title: "Jealous", artist: "Nick Jonas" }
+];
 
 function playMusic(file, title, artist) {
+
+    currentSong = playlist.findIndex(song => song.file === file);
 
     let player = document.getElementById("audioPlayer");
 
     player.src = file;
 
     document.getElementById("songTitle").textContent = title;
-    document.getElementById("artistName").textContent = artist;
+    document.getElementById("artistName").textContent = "By " + artist;
 
     player.load();
 
     player.play().catch(function(error) {
         alert("Unable to play music. Please check your MP3 file.");
     });
-
 }
 
-</script>
+
+// AUTOMATIC NEXT MUSIC
+document.getElementById("audioPlayer").addEventListener("ended", function() {
+
+    if (currentSong < playlist.length - 1) {
+
+        currentSong++;
+
+        let nextSong = playlist[currentSong];
+
+        playMusic(nextSong.file, nextSong.title, nextSong.artist);
+
+    } else {
+
+        document.getElementById("songTitle").textContent = "Playlist Finished!";
+        document.getElementById("artistName").textContent = "Thank you for listening!";
+
+        currentSong = -1;
+    }
+
+});
+
+
+    </script>
 
 </body>
 </html>
